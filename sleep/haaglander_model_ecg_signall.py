@@ -22,7 +22,7 @@ dir_save_modeles = '/home/asr/mohammadBalaghi/pian-files/__HISTOY_MODEL/haag_ecg
 
 signal_names = ['EEG F4-M1', 'EEG C4-M1', 'EEG O2-M1', 'EEG C3-M2', 'EMG chin', 'EOG E1-M2', 'EOG E2-M2', 'ECG']
 
-
+N_planes = 4
 # انتخاب کانال‌ها: مثلا فقط 4 سیگنال از 8 سیگنال
 SELECTED_CH = None   # ← این را مطابق دادهٔ خودت عوض کن
 
@@ -257,7 +257,7 @@ print('model1 : ')
 start lne  = 2 * 256
 step  = 2 * 256
 '''
-net1 = SimpleResNet(BasicBlock, layers=[1,1,1,2,2],list_step = [2,2,2,1,1], in_ch=IN_CH, base_planes=8)
+net1 = SimpleResNet(BasicBlock, layers=[1,1,1,2,2],list_step = [2,2,2,1,1], in_ch=IN_CH, base_planes=2 * N_planes)
 lstm1 = LSTM_Model(input_size = 256,
                     hidden_size = NH_LISTM,
                     num_layers = 2, 
@@ -298,7 +298,7 @@ print('model2 : ')
 start lne  = 1 * 256
 step  = 1 * 256
 '''
-net2 = SimpleResNet(BasicBlock, layers=[1,1,1,2,2],list_step = [2,2,1,1,1], in_ch=IN_CH, base_planes=8)
+net2 = SimpleResNet(BasicBlock, layers=[1,1,1,2,2],list_step = [2,2,1,1,1], in_ch=IN_CH, base_planes= 2 *N_planes)
 lstm2 = LSTM_Model(input_size = 256,
                 hidden_size = NH_LISTM,
                     num_layers = 2, 
@@ -337,7 +337,7 @@ print('model3 : ')
 start lne  = .5 * 256
 step  = .5 * 256
 '''
-net3 = SimpleResNet(BasicBlock, layers=[1,1,1,2,2],list_step = [2,1,1,1,1], in_ch=IN_CH, base_planes=8)
+net3 = SimpleResNet(BasicBlock, layers=[1,1,1,2,2],list_step = [2,1,1,1,1], in_ch=IN_CH, base_planes=2 *N_planes)
 lstm3 = LSTM_Model(input_size = 256,
                 hidden_size = NH_LISTM,
                     num_layers = 2, 
@@ -376,7 +376,7 @@ start lne  = 1 * 256
 step  = 1 * 256
 '''
 
-net4 = SimpleResNet1(BasicBlock, layers=[1,1,1,2,2,2,2],list_step = [2,1,1,1,1,1,1], in_ch=IN_CH, base_planes=4)
+net4 = SimpleResNet1(BasicBlock, layers=[1,1,1,2,2,2,2],list_step = [2,1,1,1,1,1,1], in_ch=IN_CH, base_planes=N_planes)
 lstm4 = LSTM_Model(input_size = 256,
                 hidden_size = NH_LISTM,
                     num_layers = 2, 
@@ -415,7 +415,7 @@ print('model5 : ')
 start lne  = 4 * 256
 step  = 4 * 256
 '''
-net5 = SimpleResNet1(BasicBlock, layers=[2,2,2,2,2,2,2],list_step = [2,2,1,1,1,1,1], in_ch=IN_CH, base_planes=4)
+net5 = SimpleResNet1(BasicBlock, layers=[2,2,2,2,2,2,2],list_step = [2,2,1,1,1,1,1], in_ch=IN_CH, base_planes=N_planes)
 lstm5 = LSTM_Model(input_size = 256,
                 hidden_size = NH_LISTM,
                     num_layers = 2, 
@@ -455,7 +455,7 @@ print('model5 : ')
 start lne  = 2* 256
 step  = 2 * 256
 '''
-net6 = SimpleResNet1(BasicBlock, layers=[2,2,2,2,2,2,2],list_step = [2,1,1,1,1,1,1], in_ch=IN_CH, base_planes=4)
+net6 = SimpleResNet1(BasicBlock, layers=[2,2,2,2,2,2,2],list_step = [2,1,1,1,1,1,1], in_ch=IN_CH, base_planes=N_planes)
 lstm6 = LSTM_Model(input_size = 256,
                 hidden_size = NH_LISTM,
                     num_layers = 2, 
@@ -495,7 +495,7 @@ print('model7 : ')
 start lne  =   256//32
 step  = 256//32
 '''
-net7 = SimpleResNet2(BasicBlock, layers=[1,1,1,1,1,1,1,1,1,1,1,1],list_step = [2,2,1,1,1,1,1,1,1,1,1], in_ch=IN_CH, base_planes=4) 
+net7 = SimpleResNet2(BasicBlock, layers=[1,1,1,1,1,1,1,1,1,1,1,1],list_step = [2,2,1,1,1,1,1,1,1,1,1], in_ch=IN_CH, base_planes=N_planes) 
 lstm7 = LSTM_Model(input_size = 64,
                 hidden_size = NH_LISTM,
                     num_layers = 2, 
